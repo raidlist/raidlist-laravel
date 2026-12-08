@@ -9,7 +9,7 @@ use Raidlist\Client;
 
 /**
  * @method static string ticket(int|string $account, int $ttl = 1800)
- * @method static string widget(int|string $account, string $lang = 'en')
+ * @method static string widget(int|string $account, string $lang = 'en', string $theme = 'auto')
  * @method static array<string, mixed> lookup(string $voteId)
  *
  * @see Client

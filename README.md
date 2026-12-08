@@ -21,7 +21,7 @@ At Raidlist, set your pingback URL to `https://your-site/raidlist/pingback`.
 
 ```blade
 <x-raidlist-vote />                              {{-- account = auth()->id(), lang = app locale --}}
-<x-raidlist-vote :account="$player->id" lang="de" />
+<x-raidlist-vote :account="$player->id" lang="de" theme="dark" />  {{-- theme: light, dark or auto (default) --}}
 ```
 
 React, Vue or plain HTML frontend? The package also registers `GET /raidlist/ticket` (web middleware, so your session login
@@ -29,7 +29,7 @@ applies; 401 for guests). Then the frontend needs nothing else:
 
 ```html
 <script src="https://raidlist.eu/widget/vote-v1.js" async></script>
-<raidlist-vote lang="de"></raidlist-vote>
+<raidlist-vote lang="de" theme="dark"></raidlist-vote>
 ```
 
 or `<RaidlistVote lang="de" />` from `@raidlist/react` / `@raidlist/vue`. Path: `config('raidlist.ticket_path')`.

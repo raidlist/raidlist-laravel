@@ -30,10 +30,10 @@ final readonly class Client
         return $this->raidlist->ticket($account, $ttl);
     }
 
-    /** HTML of the vote frame (web component plus noscript iframe). */
-    public function widget(int|string $account, string $lang = 'en'): string
+    /** HTML of the vote frame (web component plus noscript iframe). Theme: light, dark or auto. */
+    public function widget(int|string $account, string $lang = 'en', string $theme = 'auto'): string
     {
-        return $this->raidlist->widget($account, $lang);
+        return $this->raidlist->widget($account, $lang, $theme);
     }
 
     /**
