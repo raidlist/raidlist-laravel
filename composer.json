@@ -1,0 +1,29 @@
+{
+    "name": "raidlist/laravel",
+    "description": "Raidlist voting for Laravel: vote frame Blade component, verified pingbacks as events.",
+    "keywords": ["raidlist", "laravel", "vote", "toplist", "private server"],
+    "homepage": "https://raidlist.eu/docs",
+    "license": "MIT",
+    "type": "library",
+    "require": {
+        "php": "^8.2",
+        "raidlist/php": "^1.0",
+        "illuminate/http": "^11.0|^12.0|^13.0",
+        "illuminate/support": "^11.0|^12.0|^13.0",
+        "illuminate/view": "^11.0|^12.0|^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Raidlist\\": "src/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": ["Raidlist\\RaidlistServiceProvider"],
+            "aliases": {
+                "Raidlist": "Raidlist\\Facades\\Raidlist"
+            }
+        }
+    },
+    "minimum-stability": "stable"
+}
