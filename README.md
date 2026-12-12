@@ -46,7 +46,8 @@ Event::listen(Raidlist\Events\VoteReceived::class, fn ($vote) => giveVotePoints(
 `$vote->account`, `$vote->voteId`, `$vote->status`, `$vote->test`, `$vote->vote` (full pingback data).
 
 - Only `counted` votes; set `reward_discounted` to `true` in the config (`php artisan vendor:publish --tag=raidlist-config`) to get `discounted` ones too.
-- Duplicates are dropped via the cache (`raidlist-vote:{id}`, 7 days). A unique index on `vote_id` in your table is still a good idea.
+- Duplicates are dropped via the cache (`raidlist-vote:{id}`, 7 days). Use a shared, persistent cache store (Redis, database); with `array` or a per-server `file` cache a retried pingback can reward twice. A unique index on `vote_id` in your table is the safest guard.
+- Without `RAIDLIST_SECRET` every pingback is refused.
 - If a listener throws, the answer is 500 and Raidlist retries later. Use synchronous listeners, a queued one cannot report failure.
 
 ## More

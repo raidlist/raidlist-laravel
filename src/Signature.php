@@ -23,7 +23,8 @@ final class Signature
      */
     public static function verify(string $header, string $body, string $secret, int $tolerance = 300): bool
     {
-        if (preg_match('/^t=(\d+)((?:,v1=[a-f0-9]{64}){1,2})$/', $header, $m) !== 1 || abs(time() - (int) $m[1]) > $tolerance) {
+        // Ohne Secret (RAIDLIST_SECRET fehlt) könnte jeder eine gültige Signatur berechnen
+        if ($secret === '' || preg_match('/^t=(\d+)((?:,v1=[a-f0-9]{64}){1,2})$/', $header, $m) !== 1 || abs(time() - (int) $m[1]) > $tolerance) {
             return false;
         }
         $expected = hash_hmac('sha256', "{$m[1]}.{$body}", $secret);

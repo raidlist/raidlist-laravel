@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Raidlist\Http\PingbackController;
 use Raidlist\Http\TicketController;
+use Raidlist\Http\VoteController;
 use Raidlist\View\Vote;
 
 final class RaidlistServiceProvider extends ServiceProvider
@@ -36,6 +37,7 @@ final class RaidlistServiceProvider extends ServiceProvider
         if (! $this->app->routesAreCached()) {
             Route::post((string) config('raidlist.pingback_path', 'raidlist/pingback'), PingbackController::class)->name('raidlist.pingback');
             Route::get((string) config('raidlist.ticket_path', 'raidlist/ticket'), TicketController::class)->middleware('web')->name('raidlist.ticket');
+            Route::get((string) config('raidlist.vote_path', 'raidlist/vote'), VoteController::class)->middleware('web')->name('raidlist.vote');
         }
     }
 }

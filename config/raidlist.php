@@ -20,6 +20,9 @@ return [
     // GET {ticket_path} (web middleware, session login) hands the vote frame a ticket for the logged-in user
     'ticket_path' => 'raidlist/ticket',
 
+    // GET {vote_path} (web middleware, session login): your own vote button or link points here, it opens the Raidlist vote page
+    'vote_path' => 'raidlist/vote',
+
     // Also fire VoteReceived for discounted votes (for example from datacenter IPs)
     'reward_discounted' => false,
 ];

@@ -30,6 +30,12 @@ final readonly class Client
         return $this->raidlist->ticket($account, $ttl);
     }
 
+    /** Raidlist vote page for one player: target of your own vote button or link (popup or tab). */
+    public function voteUrl(int|string $account, string $lang = 'en', string $theme = 'auto'): string
+    {
+        return $this->raidlist->voteUrl($account, $lang, $theme);
+    }
+
     /** HTML of the vote frame (web component plus noscript iframe). Theme: light, dark or auto. */
     public function widget(int|string $account, string $lang = 'en', string $theme = 'auto'): string
     {
